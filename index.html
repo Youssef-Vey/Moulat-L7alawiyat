@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>مولات الحلويات</title>
+<style>
+:root{ --pink:#d6336c; --bg:#fff5f8; --muted:#666; --card:#fff; }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Tahoma, Arial, sans-serif;background:var(--bg);color:#222}
+.container{max-width:1100px;margin:0 auto;padding:14px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{color:var(--pink);font-weight:800;font-size:20px;text-decoration:none}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--pink);color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pink);border:1px solid var(--pink)}
+.lang-select{padding:6px;border-radius:6px;border:1px solid #eee}
+.searchbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.searchbar input{padding:8px;border-radius:8px;border:1px solid #eee;min-width:160px}
+.hero{background:linear-gradient(90deg,#fff0f6,#ffffff);padding:18px;border-radius:10px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.card-body{padding:12px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{color:var(--pink);font-weight:700}
+.input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-top:8px}
+.small{padding:6px 10px;border-radius:8px}
+.footer{margin-top:24px;padding:16px;text-align:center;color:#777}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal .box{width:100%;max-width:520px;background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.25)}
+.hidden{display:none}
+@media(max-width:600px){
+ .header{flex-direction:column;align-items:flex-start}
+ .brand{font-size:18px}
+ .searchbar input{min-width:120px}
+ .card img{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <a class="brand" href="#">مولات الحلويات</a>
+    <div class="searchbar">
+      <input id="searchInput" placeholder="">
+      <button id="searchBtn" class="btn small"></button>
+      <select id="lang" class="lang-select">
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+      </select>
+      <div class="controls">
+        <button id="favBtn" class="btn ghost small"></button>
+        <button id="addBtn" class="btn small"></button>
+        <button id="authBtn" class="btn small"></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2 id="heroTitle"></h2>
+    <p id="heroSubtitle"></p>
+  </section>
+
+  <section id="listings" class="grid"></section>
+
+  <div class="footer" id="footerText"></div>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="box" id="modalBox"></div>
+</div>
+
+<script>
+/* ========== Translations ========== */
+const i18n = {
+  ar: {
+    searchPlaceholder: "ابحث عن نوع الحلوى أو المدينة",
+    searchBtn: "ابحث",
+    heroTitle: "أهلاً بك في مولات الحلويات",
+    heroSubtitle: "اعرضي أو اشتري أشهى الحلويات من بائعات محليات",
+    fav: "مفضلات",
+    addAd: "أضف إعلان",
+    auth: "دخول / تسجيل",
+    footer: "© 2025 مولات الحلويات",
+    loginTitle: "تسجيل / دخول",
+    signupTitle: "إنشاء حساب",
+    logout: "تسجيل خروج",
+    seller: "بائعة",
+    buyer: "مشتري",
+    email: "البريد الإلكتروني",
+    password: "كلمة المرور",
+    name: "الاسم",
+    city: "المدينة",
+    submit: "حفظ",
+    addTitle: "عنوان الإعلان",
+    addPrice: "السعر",
+    addCategory: "الفئة",
+    addDescription: "الوصف",
+    addImage: "اختر صورة",
+    contactWhatsApp: "اتصل عبر واتساب"
+  },
+  fr: {
+    searchPlaceholder: "Rechercher (gâteau / ville)",
+    searchBtn: "Rechercher",
+    heroTitle: "Bienvenue sur Molat Halawiyat",
+    heroSubtitle: "Vendez ou achetez les meilleures douceurs des vendeuses locales",
+    fav: "Favoris",
+    addAd: "Ajouter une annonce",
+    auth: "Connexion / Inscription",
+    footer: "© 2025 Molat Halawiyat",
+    loginTitle: "Connexion / Inscription",
+    signupTitle: "Créer un compte",
+    logout: "Déconnexion",
+    seller: "Vendeuse",
+    buyer: "Acheteur",
+    email: "Email",
+    password: "Mot de passe",
+    name: "Nom",
+    city: "Ville",
+    submit: "Enregistrer",
+    addTitle: "Titre",
+    addPrice: "Prix",
+    addCategory: "Catégorie",
+    addDescription: "Description",
+    addImage: "Choisir une image",
+    contactWhatsApp: "Contacter via WhatsApp"
+  }
+};
+
+/* ========== LocalStorage Keys ========== */
+const USERS_KEY = "mh_users_v1";
+const LISTINGS_KEY = "mh_listings_v1";
+const FAV_KEY = "mh_favs_v1";
+const AUTH_KEY = "mh_auth_v1";
+
+/* ========== Helpers ========== */
+const $ = sel => document.querySelector(sel);
+let lang = localStorage.getItem('mh_lang') || 'ar';
+const translations = i18n[lang];
+
+function updateTexts(){
+  const tr = i18n[lang];
+  $('#searchInput').placeholder = tr.searchPlaceholder;
+  $('#searchBtn').innerText = tr.searchBtn;
+  $('#heroTitle').innerText = tr.heroTitle;
+  $('#heroSubtitle').innerText = tr.heroSubtitle;
+  $('#favBtn').innerText = tr.fav;
+  $('#addBtn').innerText = tr.addAd;
+  $('#authBtn').innerText = isLoggedIn() ? tr.logout : tr.auth;
+  $('#footerText').innerText = tr.footer;
+}
+
+/* ========== Data functions ========== */
+function readUsers(){ return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function readListings(){ return JSON.parse(localStorage.getItem(LISTINGS_KEY) || "[]"); }
+function saveListings(l){ localStorage.setItem(LISTINGS_KEY, JSON.stringify(l)); }
+function readFavs(){ return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); }
+function saveFavs(f){ localStorage.setItem(FAV_KEY, JSON.stringify(f)); }
+
+function currentUser(){
+  const token = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+  if(!token) return null;
+  return readUsers().find(u=>u.email === token.email) || null;
+}
+function isLoggedIn(){ return !!currentUser(); }
+
+/* ========== Render listings ========== */
+function renderListings(filter=''){
+  const container = $('#listings');
+  const all = readListings();
+  const q = filter.trim().toLowerCase();
+  const items = q ? all.filter(it => (it.title+it.city+it.category).toLowerCase().includes(q)) : all;
+  if(items.length===0){ container.innerHTML = `<p style="grid-column:1/-1;padding:14px">${lang==='ar' ? 'لا توجد إعلانات' : 'Aucune annonce'}</p>`; return; }
+  container.innerHTML = '';
+  items.forEach(it=>{
+    const div = document.createElement('article');
+    div.className = 'card';
+    const img = it.images && it.images[0] ? it.images[0] : '';
+    div.innerHTML = `
+      <img src="${img}" alt="${it.title}">
+      <div class="card-body">
+        <h3>${it.title}</h3>
+        <p class="muted">${it.city} • ${it.sellerName||''}</p>
+        <p class="muted">${it.category || ''}</p>
+        <div class="row">
+          <strong class="price">${it.price||''}</strong>
+          <div>
+            <button class="btn small" onclick='viewListing("${it.id}")'>${lang==='ar'? 'عرض':'Voir'}</button>
+            <button class="btn ghost small" onclick='toggleFav("${it.id}")'>${isFav(it.id) ? (lang==='ar'? 'محفوظ':'Favori') : (lang==='ar'? 'أضف للمفضلة':'Ajouter')}</button>
+          </div>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+/* ========== Utilities ========== */
+function uid(prefix='id'){ return prefix + '_' + Math.random().toString(36).slice(2,9); }
+function isFav(id){ return readFavs().includes(id); }
+function toggleFav(id){
+  if(!isLoggedIn()){ alert(lang==='ar' ? 'سجل الدخول أولاً' : 'Connectez-vous'); return; }
+  let f = readFavs();
+  if(f.includes(id)) f = f.filter(x=>x!==id); else f.push(id);
+  saveFavs(f);
+  renderListings($('#searchInput').value || '');
+}
+function openModal(html){ $('#modalBox').innerHTML = html; $('#modal').classList.remove('hidden'); }
+function closeModal(){ $('#modal').classList.add('hidden'); $('#modalBox').innerHTML = ''; }
+
+/* ========== Auth Logic ========== */
+function showAuth(){
+  if(isLoggedIn()){ localStorage.removeItem(AUTH_KEY); updateTexts(); renderListings(''); return; }
+  const tr = i18n[lang];
+  openModal(`
+    <div>
+      <h3>${tr.loginTitle}</h3>
+      <button class="btn" onclick="showSignup()">${tr.signupTitle}</button>
+      <button class="btn ghost" onclick="showSignin()">${tr.loginTitle}</button>
+    </div>
+  `);
+}
+function showSignup(){
+  const tr = i18n[lang];
+  openModal(`
+    <div>
+      <h3>${tr.signupTitle}</h3>
+      <input class="input" id="su_name" placeholder="${tr.name}">
+      <input class="input" id="su_email" placeholder="${tr.email}">
+      <input class="input" id="su_password" placeholder="${tr.password}" type="password">
+      <input class="input" id="su_city" placeholder="${tr.city}">
+      <select id="su_role" class="input">
+        <option value="seller">${tr.seller}</option>
+        <option value="buyer">${tr.buyer}</option>
+      </select>
+      <button class="btn" onclick="doSignup()">${tr.submit}</button>
+      <button class="btn ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+function doSignup(){
+  const name = $('#su_name').value.trim(), email = $('#su_email').value.trim().toLowerCase(), pass = $('#su_password').value, city = $('#su_city').value, role = $('#su_role').value;
+  if(!name||!email||!pass){ alert('اكمل الحقول'); return; }
+  let users = readUsers();
+  if(users.find(u=>u.email===email)){ alert('البريد مستخدم'); return; }
+  users.push({ id: uid('u'), name, email, password: pass, role, city });
+  saveUsers(users);
+  localStorage.setItem(AUTH_KEY, JSON.stringify({ email }));
+  closeModal(); updateTexts(); renderListings('');
+}
+function showSignin(){
+  const tr = i18n[lang];
+  openModal(`
+    <div>
+      <h3>${tr.loginTitle}</h3>
+      <input class="input" id="si_email" placeholder="${tr.email}">
+      <input class="input" id="si_password" placeholder="${tr.password}" type="password">
+      <button class="btn" onclick="doSignin()">${tr.submit}</button>
+      <button class="btn ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+function doSignin(){
+  const email = $('#si_email').value.trim().toLowerCase(), pass = $('#si_password').value;
+  const user = readUsers().find(u=>u.email===email && u.password===pass);
+  if(!user){ alert('بيانات غير صحيحة'); return; }
+  localStorage.setItem(AUTH_KEY, JSON.stringify({ email }));
+  closeModal(); updateTexts(); renderListings('');
+}
+
+/* ========== Add listing ========== */
+function showAddForm(){
+  if(!isLoggedIn() || currentUser().role!=='seller'){ alert('سجل دخولك كبائعة'); return; }
+  const tr = i18n[lang];
+  openModal(`
+    <div>
+      <h3>${tr.addAd}</h3>
+      <input class="input" id="ad_title" placeholder="${tr.addTitle}">
+      <input class="input" id="ad_price" placeholder="${tr.addPrice}">
+      <input class="input" id="ad_city" placeholder="${tr.city}">
+      <input class="input" id="ad_category" placeholder="${tr.addCategory}">
+      <textarea id="ad_desc" class="input" placeholder="${tr.addDescription}"></textarea>
+      <input type="file" id="ad_image" accept="image/*" class="input">
+      <button class="btn" onclick="doAddListing()">${tr.submit}</button>
+      <button class="btn ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+function doAddListing(){
+  const title = $('#ad_title').value.trim(), price = $('#ad_price').value.trim(), city = $('#ad_city').value.trim(), category = $('#ad_category').value.trim(), desc = $('#ad_desc').value.trim();
+  const file = $('#ad_image').files[0];
+  if(!title||!price){ alert('أكمل الحقول'); return; }
+  const reader = new FileReader();
+  reader.onload = e=>{
+    const imgData = e.target.result;
+    const listings = readListings();
+    const user = currentUser();
+    listings.unshift({ id: uid('l'), title, price, city, category, description: desc, images: [imgData], sellerId: user.id, sellerName: user.name });
+    saveListings(listings);
+    closeModal(); renderListings('');
+  };
+  if(file) reader.readAsDataURL(file);
+}
+
+/* ========== View listing ========== */
+function viewListing(id){
+  const item = readListings().find(x=>x.id===id); if(!item) return;
+  const tr = i18n[lang];
+  openModal(`
+    <div>
+      <h3>${item.title}</h3>
+      <img src="${item.images[0]||''}" style="width:100%;border-radius:8px;margin-top:8px">
+      <p class="muted">${item.city} • ${item.sellerName||''}</p>
+      <p>${item.description||''}</p>
+      <p class="price">${item.price||''}</p>
+      <a class="btn" href="https://wa.me/212600000000?text=${encodeURIComponent('مرحبا اريد الاستفسار عن '+item.title)}" target="_blank">${tr.contactWhatsApp}</a>
+      <button class="btn ghost" onclick="closeModal()">إغلاق</button>
+    </div>
+  `);
+}
+
+/* ========== Init ========== */
+document.addEventListener('DOMContentLoaded', ()=>{
+  $('#lang').value = lang;
+  $('#lang').addEventListener('change', e=>{ lang = e.target.value; localStorage.setItem('mh_lang', lang); updateTexts(); renderListings($('#searchInput').value || ''); });
+  updateTexts(); renderListings('');
+  $('#searchBtn').addEventListener('click', ()=> renderListings($('#searchInput').value || ''));
+  $('#authBtn').addEventListener('click', ()=> showAuth());
+  $('#addBtn').addEventListener('click', ()=> showAddForm());
+  $('#favBtn').addEventListener('click', ()=> alert('ميزة المفضلة'));
+});
+</script>
+</body>
+</html>
