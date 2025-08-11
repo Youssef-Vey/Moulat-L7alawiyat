@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>مولات الحلويات — احترافي</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fff8fb;
+  --card:#fff;
+  --accent:#ff4a85;
+  --accent-2:#ff7ab5;
+  --muted:#707070;
+  --glass: rgba(255,255,255,0.7);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;font-family:'Cairo',sans-serif;background:linear-gradient(180deg,#fff8fb,#fff);color:#222}
+.container{max-width:1200px;margin:18px auto;padding:18px}
+.header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--accent)}
+.brand .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 18px rgba(255,74,133,0.18)}
+.brand h1{margin:0;font-size:20px}
+.searchbar{flex:1;display:flex;align-items:center;gap:8px;max-width:640px}
+.searchbar input{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid #eee;background:white;box-shadow:0 6px 18px rgba(0,0,0,0.04)
+}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600;box-shadow:0 8px 20px rgba(255,74,133,0.12)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,74,133,0.12)}
+.small{padding:8px 10px;font-size:14px;border-radius:8px}
+
+/* hero */
+.hero{
+  margin-top:16px;background: linear-gradient(90deg,#fff7fb,#fff);border-radius:16px;padding:22px;display:flex;gap:18px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,0.04)
+}
+.hero .left{flex:1}
+.hero h2{margin:0 0 8px 0;font-size:26px;color:#222}
+.hero p{margin:0;color:var(--muted)}
+.hero .cta{margin-top:12px;display:flex;gap:10px;align-items:center}
+.hero .image{width:220px;height:140px;border-radius:12px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+
+/* categories */
+.cats{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.cat{background:var(--card);padding:10px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04);display:flex;gap:8px;align-items:center;cursor:pointer}
+.cat img{width:36px;height:36px;border-radius:8px;object-fit:cover}
+
+/* layout */
+.layout{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+@media(max-width:980px){ .layout{grid-template-columns:1fr} .sidebar{order:2} }
+
+/* listings grid */
+.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.06);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,0,0,0.12)}
+.card .media{height:180px;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:12px}
+.title{font-weight:700;margin:0;font-size:16px}
+.meta{color:var(--muted);font-size:13px;margin-top:6px}
+.price{color:var(--accent);font-weight:800;font-size:16px}
+.card-footer{display:flex;justify-content:space-between;align-items:center;padding:12px;border-top:1px solid #faf0f6}
+
+/* sidebar */
+.sidebar{position:relative}
+.widget{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.04);margin-bottom:12px}
+.widget h4{margin:0 0 8px 0}
+.form-row{display:flex;gap:8px}
+.input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;background:#fff}
+
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:1200}
+.modal-box{width:100%;max-width:720px;background:var(--card);border-radius:12px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+
+/* tiny */
+.badge{background:#fff0f6;color:var(--accent);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,74,133,0.12);font-weight:700}
+
+/* footer */
+.footer{margin-top:26px;padding:14px;text-align:center;color:var(--muted);font-size:14px}
+
+/* helpers */
+.row{display:flex;align-items:center;gap:8px}
+.icon{width:36px;height:36px;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--accent)}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="header" role="banner">
+    <a class="brand" href="#">
+      <div class="logo">مح</div>
+      <div>
+        <h1>مولات الحلويات</h1>
+        <div style="font-size:12px;color:var(--muted)">سوق الحلويات المحلي — بائعات موثوقات</div>
+      </div>
+    </a>
+
+    <div class="searchbar" role="search">
+      <input id="search" placeholder="ابحث عن كيك، بغرير، المدينة..." aria-label="بحث">
+      <button id="btnSearch" class="btn small">ابحث</button>
+    </div>
+
+    <div class="controls" aria-hidden="false">
+      <button id="btnFav" class="btn ghost small">المفضلة</button>
+      <button id="btnAdd" class="btn small">أضف إعلان</button>
+      <button id="btnAuth" class="btn small">تسجيل / دخول</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="مقدمة">
+    <div class="left">
+      <h2>بيع و اشترِ أشهى الحلويات من بائعات محليات</h2>
+      <p>سجّل كبائعة لعرض منتجاتك أو تصفّح واطلب من أقرب البائعات. تصميم سريع، موبايل أولاً، وتجربة احترافية.</p>
+      <div class="cta">
+        <button id="heroAdd" class="btn">أضف إعلان الآن</button>
+        <div class="badge">موثوق</div>
+      </div>
+
+      <div class="cats" id="categories">
+        <!-- categories injected -->
+      </div>
+    </div>
+    <div class="image" aria-hidden="true">صورة</div>
+  </section>
+
+  <div class="layout">
+    <main>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <h3 style="margin:0">إعلانات الحلويات</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="sort" class="small">
+            <option value="new">الأحدث</option>
+            <option value="price_asc">الأرخص</option>
+            <option value="price_desc">الأغلى</option>
+          </select>
+          <select id="filterCat" class="small">
+            <option value="">كل الفئات</option>
+          </select>
+        </div>
+      </div>
+
+      <section id="listings" class="listings" aria-live="polite" style="margin-top:12px">
+        <!-- cards -->
+      </section>
+
+      <div id="emptyMsg" class="empty hidden">لا توجد إعلانات حتى الآن — كن أول من يضيف!</div>
+    </main>
+
+    <aside class="sidebar" aria-label="الشريط الجانبي">
+      <div class="widget">
+        <h4>ابحث ذكي</h4>
+        <div class="form-row">
+          <input id="city" class="input" placeholder="المدينة">
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button id="applyFilter" class="btn small">تطبيق</button>
+          <button id="clearFilter" class="btn ghost small">مسح</button>
+        </div>
+      </div>
+
+      <div class="widget">
+        <h4>عن الموقع</h4>
+        <p style="margin:0;color:var(--muted);font-size:14px">منصة لعرض وبيع الحلويات المصنوعة يدوياً من بائعات محليات.</p>
+      </div>
+
+      <div class="widget">
+        <h4>نصائح للبائعة</h4>
+        <ul style="margin:8px 0 0 0;padding-left:18px;color:var(--muted)">
+          <li>أضف صور واضحة</li>
+          <li>اكتب وصفاً دقيقاً</li>
+          <li>حدد وقت التسليم</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="footer">© 2025 مولات الحلويات — كل الحقوق محفوظة</div>
+</div>
+
+<!-- modal container -->
+<div id="modalRoot" style="display:none"></div>
+
+<script>
+/* ========= Data & Storage keys ========= */
+const USERS_KEY = 'mh_users_v2';
+const LISTINGS_KEY = 'mh_listings_v2';
+const FAV_KEY = 'mh_favs_v2';
+const AUTH_KEY = 'mh_auth_v2';
+
+/* ========= Helpers ========= */
+const $ = sel => document.querySelector(sel);
+const create = (tag, attrs = {}, ...children) => {
+  const el = document.createElement(tag);
+  for (let k in attrs) {
+    if (k === 'class') el.className = attrs[k];
+    else if (k === 'html') el.innerHTML = attrs[k];
+    else el.setAttribute(k, attrs[k]);
+  }
+  children.forEach(c => { if (c == null) return; if (typeof c === 'string') el.appendChild(document.createTextNode(c)); else el.appendChild(c); });
+  return el;
+};
+
+let lang = 'ar';
+/* ========= Translations small set ========= */
+const i18n = {
+  ar: {
+    addAd: 'أضف إعلان',
+    login: 'تسجيل / دخول',
+    logout: 'تسجيل خروج',
+    contactWhatsApp: 'اتصل عبر واتساب'
+  }
+};
+
+/* ========= Persistence ========= */
+function read(key, def = []) {
+  try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(def)); }
+  catch(e){ return def; }
+}
+function write(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+/* ========= Demo starter data ========= */
+if (read(LISTINGS_KEY).length === 0) {
+  const sample = [
+    {
+      id: 'l1',
+      title: 'كيكة الشوكولاتة الفاخرة',
+      price: '180 د.م',
+      city: 'الدار البيضاء',
+      category: 'كعك',
+      description: 'كيك منزلي مع تغليف أنيق وذوق عالي.',
+      images: [],
+      sellerName: 'سميرة',
+      sellerId: 'u_demo',
+      createdAt: Date.now()
+    },
+    {
+      id: 'l2',
+      title: 'بسكويت باللوز',
+      price: '60 د.م',
+      city: 'مراكش',
+      category: 'بسكويت',
+      description: 'بسكويت مقرمش مع قطع اللوز المحمصة.',
+      images: [],
+      sellerName: 'فاطمة',
+      sellerId: 'u_demo',
+      createdAt: Date.now()-1000000
+    }
+  ];
+  write(LISTINGS_KEY, sample);
+}
+
+/* ========= UI population ========= */
+const categories = ['كعك','بسكويت','معجنات','حلويات عربية','تشيز كيك','شهيوات'];
+
+// fill categories UI
+const catsEl = document.getElementById('categories');
+const filterCat = document.getElementById('filterCat');
+categories.forEach(cat => {
+  const c = create('div', {class:'cat', role:'button', tabindex:0}, 
+    create('img',{src:'https://via.placeholder.com/60?text=🍰', alt:cat}),
+    cat
+  );
+  c.addEventListener('click', ()=> { $('#search').value = cat; renderListings(cat); });
+  catsEl.appendChild(c);
+
+  const opt = create('option', {}, cat);
+  filterCat.appendChild(opt);
+});
+
+/* ========= Render listings ========= */
+function renderListings(filterVal = '') {
+  const container = $('#listings');
+  const all = read(LISTINGS_KEY);
+  const q = (filterVal || $('#search').value || '').toString().trim().toLowerCase();
+  const catFilter = (filterVal && categories.includes(filterVal)) ? filterVal : (filterCat.value || '');
+  let items = all.slice();
+
+  if (q) items = items.filter(it => (it.title + ' ' + it.city + ' ' + it.category + ' ' + it.description).toLowerCase().includes(q));
+  if (catFilter) items = items.filter(it => it.category === catFilter);
+
+  // sort
+  const s = $('#sort').value;
+  if (s === 'price_asc') items.sort((a,b)=>parsePrice(a.price)-parsePrice(b.price));
+  if (s === 'price_desc') items.sort((a,b)=>parsePrice(b.price)-parsePrice(a.price));
+  if (s === 'new') items.sort((a,b)=> (b.createdAt || 0) - (a.createdAt || 0));
+
+  container.innerHTML = '';
+  if (items.length === 0) {
+    $('#emptyMsg').classList.remove('hidden');
+    return;
+  } else $('#emptyMsg').classList.add('hidden');
+
+  items.forEach(it=>{
+    const card = create('article', {class:'card'});
+    const media = create('div', {class:'media'});
+    const img = create('img', {src: it.images && it.images[0] ? it.images[0] : 'https://via.placeholder.com/800x600?text=حلويات', loading:'lazy', alt: it.title});
+    media.appendChild(img);
+    const body = create('div', {class:'card-body'});
+    body.appendChild(create('h3',{class:'title'}, it.title));
+    body.appendChild(create('div',{class:'meta'}, it.city + ' • ' + (it.sellerName||'')));
+    body.appendChild(create('div',{class:'meta'}, it.category));
+    body.appendChild(create('div',{class:'row', style:'margin-top:8px'}, create('div',{class:'price'}, it.price)));
+    card.appendChild(media);
+    card.appendChild(body);
+    const footer = create('div', {class:'card-footer'});
+    const left = create('div', {}, create('button',{class:'btn small', onclick: `viewListing('${it.id}')`}, 'عرض'));
+    const right = create('div', {}, create('button',{class:'btn ghost small', onclick: `toggleFav('${it.id}')`}, isFav(it.id)? 'محفوظ':'أضف للمفضلة'));
+    footer.appendChild(left);
+    footer.appendChild(right);
+    card.appendChild(footer);
+
+    // attach event listeners without using inline onclick (to avoid template parsing issues)
+    card.querySelector('.btn.small').addEventListener('click', ()=> viewListing(it.id));
+    card.querySelector('.btn.ghost').addEventListener('click', ()=> toggleFav(it.id));
+
+    container.appendChild(card);
+  });
+}
+
+/* ========= Utilities ========= */
+function parsePrice(p){
+  if(!p) return 0;
+  const n = p.toString().replace(/[^\d.]/g,'');
+  return parseFloat(n) || 0;
+}
+
+/* ========= Favorites ========= */
+function readFavs(){ return read(FAV_KEY, []); }
+function saveFavs(f){ write(FAV_KEY, f); }
+function isFav(id){ return readFavs().includes(id); }
+function toggleFav(id){
+  if(!currentUser()){ alert('سجل دخول أولاً'); return; }
+  let f = readFavs();
+  if(f.includes(id)) f = f.filter(x=>x!==id); else f.push(id);
+  saveFavs(f);
+  renderListings();
+}
+
+/* ========= Auth & Users ========= */
+function readUsers(){ return read(USERS_KEY, []); }
+function saveUsers(u){ write(USERS_KEY, u); }
+function currentUser(){
+  const t = read(AUTH_KEY, null);
+  if(!t) return null;
+  return readUsers().find(u=>u.email === t.email) || null;
+}
+function loginSession(email){ write(AUTH_KEY, {email}); updateHeader(); }
+
+function updateHeader(){
+  const user = currentUser();
+  $('#btnAuth').innerText = user ? 'تسجيل خروج' : 'تسجيل / دخول';
+  $('#btnAdd').disabled = !(user && user.role === 'seller');
+}
+
+/* ========= Modals & Forms ========= */
+function openModalHTML(html){
+  // create overlay
+  const overlay = create('div',{class:'modal-back'});
+  const box = create('div',{class:'modal-box', html: html});
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.remove(); });
+  return overlay;
+}
+function closeModalOverlay(ov){ if(ov && ov.remove) ov.remove(); }
+
+/* show auth modal */
+function showAuth(){
+  const html = `
+    <h3>تسجيل / دخول</h3>
+    <div style="display:grid;gap:8px;margin-top:12px">
+      <button id="btnShowSignup" class="btn">انشاء حساب جديد</button>
+      <div style="display:flex;gap:8px">
+        <input id="si_email" class="input" placeholder="البريد">
+        <input id="si_pass" class="input" placeholder="كلمة المرور" type="password">
+      </div>
+      <div style="display:flex;gap:8px">
+        <button id="doSignin" class="btn">دخول</button>
+        <button id="doGuest" class="btn ghost">تجربة كضيفة</button>
+      </div>
+      <div style="margin-top:8px">
+        <small style="color:var(--muted)">إذا لم يكن لديك حساب، اضغط إنشاء حساب</small>
+      </div>
+    </div>
+  `;
+  const ov = openModalHTML(html);
+  ov.querySelector('#btnShowSignup').addEventListener('click', ()=> {
+    closeModalOverlay(ov);
+    showSignup();
+  });
+  ov.querySelector('#doSignin').addEventListener('click', ()=>{
+    const em = ov.querySelector('#si_email').value.trim().toLowerCase();
+    const pw = ov.querySelector('#si_pass').value;
+    const u = readUsers().find(x=>x.email===em && x.password===pw);
+    if(!u) return alert('بيانات غير صحيحة');
+    loginSession(em);
+    closeModalOverlay(ov);
+    updateHeader();
+    renderListings();
+  });
+  ov.querySelector('#doGuest').addEventListener('click', ()=> {
+    // demo guest (buyer)
+    const demo = { id: uid('u'), name:'زائرة', email:'guest@guest', role:'buyer', city:'' };
+    const us = readUsers(); us.push(demo); saveUsers(us); loginSession(demo.email);
+    closeModalOverlay(ov); updateHeader(); renderListings();
+  });
+}
+
+function showSignup(){
+  const html = `
+    <h3>إنشاء حساب</h3>
+    <div style="display:grid;gap:8px;margin-top:8px">
+      <input id="su_name" class="input" placeholder="الاسم">
+      <input id="su_email" class="input" placeholder="البريد">
+      <input id="su_pass" class="input" placeholder="كلمة المرور" type="password">
+      <input id="su_city" class="input" placeholder="المدينة">
+      <select id="su_role" class="input"><option value="seller">بائعة</option><option value="buyer">مشتري</option></select>
+      <div style="display:flex;gap:8px">
+        <button id="doSignup" class="btn">انشاء</button>
+        <button id="cancelSignup" class="btn ghost">إلغاء</button>
+      </div>
+    </div>
+  `;
+  const ov = openModalHTML(html);
+  ov.querySelector('#doSignup').addEventListener('click', ()=>{
+    const name = ov.querySelector('#su_name').value.trim();
+    const email = ov.querySelector('#su_email').value.trim().toLowerCase();
+    const pw = ov.querySelector('#su_pass').value;
+    const city = ov.querySelector('#su_city').value.trim();
+    const role = ov.querySelector('#su_role').value;
+    if(!name||!email||!pw) return alert('اكمل الحقول');
+    const us = readUsers();
+    if(us.find(u=>u.email===email)) return alert('البريد مستخدم');
+    const newu = { id: uid('u'), name, email, password: pw, city, role };
+    us.push(newu); saveUsers(us); loginSession(email); closeModalOverlay(ov); updateHeader(); renderListings();
+  });
+  ov.querySelector('#cancelSignup').addEventListener('click', ()=> closeModalOverlay(ov));
+}
+
+/* show add listing */
+function showAdd(){
+  const user = currentUser();
+  if(!user || user.role !== 'seller') return alert('سجل دخولك كبائعة لإضافة إعلان');
+  const html = `
+    <h3>أضف إعلان</h3>
+    <div style="display:grid;gap:8px;margin-top:8px">
+      <input id="a_title" class="input" placeholder="عنوان المنتج">
+      <input id="a_price" class="input" placeholder="السعر (مثال: 120 د.م)">
+      <input id="a_city" class="input" placeholder="المدينة">
+      <input id="a_category" class="input" placeholder="الفئة (مثال: كعك)">
+      <textarea id="a_desc" class="input" placeholder="الوصف"></textarea>
+      <input id="a_image" type="file" accept="image/*" class="input">
+      <div style="display:flex;gap:8px">
+        <button id="doAdd" class="btn">نشر</button>
+        <button id="cancelAdd" class="btn ghost">إلغاء</button>
+      </div>
+    </div>
+  `;
+  const ov = openModalHTML(html);
+  ov.querySelector('#cancelAdd').addEventListener('click', ()=> closeModalOverlay(ov));
+  ov.querySelector('#doAdd').addEventListener('click', ()=>{
+    const title = ov.querySelector('#a_title').value.trim();
+    const price = ov.querySelector('#a_price').value.trim();
+    const city = ov.querySelector('#a_city').value.trim();
+    const category = ov.querySelector('#a_category').value.trim();
+    const desc = ov.querySelector('#a_desc').value.trim();
+    const file = ov.querySelector('#a_image').files[0];
+    if(!title||!price) return alert('اكتب العنوان والسعر');
+    const reader = new FileReader();
+    reader.onload = e=>{
+      const img = e.target.result;
+      const listings = read(LISTINGS_KEY, []);
+      const newItem = {
+        id: uid('l'),
+        title, price, city, category, description: desc, images: [img],
+        sellerId: user.id, sellerName: user.name, createdAt: Date.now()
+      };
+      listings.unshift(newItem); write(LISTINGS_KEY, listings);
+      closeModalOverlay(ov);
+      renderListings();
+    };
+    if(file) reader.readAsDataURL(file); else {
+      // push without image
+      const listings = read(LISTINGS_KEY, []);
+      const newItem = { id: uid('l'), title, price, city, category, description: desc, images: [], sellerId: user.id, sellerName: user.name, createdAt: Date.now() };
+      listings.unshift(newItem); write(LISTINGS_KEY, listings);
+      closeModalOverlay(ov); renderListings();
+    }
+  });
+}
+
+/* view listing */
+function viewListing(id){
+  const item = read(LISTINGS_KEY).find(x=>x.id===id);
+  if(!item) return alert('الإعلان غير موجود');
+  const tr = i18n[lang] || {};
+  const htmlParts = [];
+  htmlParts.push('<h3>'+escapeHtml(item.title)+'</h3>');
+  if(item.images && item.images[0]) htmlParts.push('<img src="'+item.images[0]+'" style="width:100%;border-radius:8px;margin-top:8px">');
+  htmlParts.push('<p class="muted">'+escapeHtml(item.city)+' • '+escapeHtml(item.sellerName||'')+'</p>');
+  htmlParts.push('<p>'+escapeHtml(item.description||'')+'</p>');
+  htmlParts.push('<p class="price">'+escapeHtml(item.price||'')+'</p>');
+  htmlParts.push('<div style="display:flex;gap:8px;margin-top:8px">');
+  htmlParts.push('<a class="btn" href="https://wa.me/212600000000?text='+encodeURIComponent('مرحباً، أريد معلومات عن '+item.title)+'" target="_blank">'+(tr.contactWhatsApp||'اتصل')+'</a>');
+  if (currentUser() && currentUser().id === item.sellerId) {
+    htmlParts.push('<button id="delBtn" class="btn ghost">حذف</button>');
+  }
+  htmlParts.push('<button class="btn ghost" id="closeModalBtn">إغلاق</button>');
+  htmlParts.push('</div>');
+  const ov = openModalHTML(htmlParts.join(''));
+  if (ov.querySelector('#delBtn')) ov.querySelector('#delBtn').addEventListener('click', ()=> {
+    if(!confirm('هل تريد حذف الإعلان؟')) return;
+    const list = read(LISTINGS_KEY).filter(x=>x.id !== id);
+    write(LISTINGS_KEY, list);
+    closeModalOverlay(ov); renderListings();
+  });
+  ov.querySelector('#closeModalBtn').addEventListener('click', ()=> closeModalOverlay(ov));
+}
+
+/* simple escape for display */
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+/* ========= Init & events ========= */
+document.addEventListener('DOMContentLoaded', ()=>{
+  // wire buttons
+  $('#btnSearch').addEventListener('click', ()=> renderListings($('#search').value || ''));
+  $('#btnAuth').addEventListener('click', ()=> {
+    if(currentUser()){ localStorage.removeItem(AUTH_KEY); updateHeader(); renderListings(); alert('تم تسجيل الخروج'); }
+    else showAuth();
+  });
+  $('#btnAdd').addEventListener('click', ()=> {
+    if(!currentUser()) return alert('سجل دخول أولاً');
+    showAdd();
+  });
+  $('#heroAdd').addEventListener('click', ()=> {
+    if(!currentUser()) return showAuth();
+    showAdd();
+  });
+  $('#applyFilter').addEventListener('click', ()=> {
+    const q = $('#city').value.trim();
+    renderListings(q);
+  });
+  $('#clearFilter').addEventListener('click', ()=> { $('#city').value=''; renderListings(''); });
+  $('#sort').addEventListener('change', ()=> renderListings($('#search').value||''));
+  $('#filterCat').addEventListener('change', ()=> renderListings(''));
+
+  updateHeader();
+  updateTexts();
+  renderListings('');
+});
+
+/* small UID */
+function uid(pref){ return pref + '_' + Math.random().toString(36).slice(2,9); }
+
+</script>
+</body>
+</html>
